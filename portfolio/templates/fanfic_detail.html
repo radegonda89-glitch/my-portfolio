@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ fanfic.title }} | Читать</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { 
+            background-color: #121212; 
+            color: #e0e0e0; 
+            font-family: 'Georgia', serif; 
+            line-height: 1.8; 
+        }
+        
+        .reading-container { 
+            max-width: 800px; 
+            margin: 0 auto;   
+            padding-top: 60px; 
+            padding-bottom: 100px; 
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+
+        .back-btn { 
+            color: #bb86fc; 
+            text-decoration: none; 
+            font-weight: bold; 
+            font-family: sans-serif;
+            display: inline-block;
+            margin-bottom: 20px;
+            transition: color 0.3s;
+        }
+        .back-btn:hover { color: #fff; text-decoration: underline; }
+        
+        h1 { 
+            color: #bb86fc; 
+            margin-bottom: 10px; 
+            font-family: sans-serif; 
+            font-weight: bold;
+        }
+        
+        .meta { 
+            color: #888; 
+            font-size: 0.9rem; 
+            margin-bottom: 40px; 
+            border-bottom: 1px solid #333; 
+            padding-bottom: 20px;
+            font-family: sans-serif; 
+        }
+
+        .content { 
+            font-size: 1.25rem; 
+            text-align: left;
+            color: #d1d1d1;
+        }
+        
+        .content p {
+            margin-bottom: 1.5rem; 
+            text-indent: 30px;     
+        }
+        
+        .bottom-nav {
+            margin-top: 60px;
+            text-align: center;
+            border-top: 1px solid #333;
+            padding-top: 40px;
+        }
+        .btn-outline-custom {
+            border: 1px solid #bb86fc;
+            color: #bb86fc;
+            border-radius: 30px;
+            padding: 10px 40px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .btn-outline-custom:hover {
+            background-color: #bb86fc;
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="reading-container">
+        <a href="/" class="back-btn">&larr; Вернуться к списку</a>
+        
+        <h1 class="mt-2">{{ fanfic.title }}</h1>
+        <div class="meta">
+            Жанр: {{ fanfic.genre }} | Статус: {{ fanfic.get_status_display }}
+        </div>
+
+        {% if fanfic.cover %}
+        <div class="text-center mb-5">
+            <img src="{{ fanfic.cover.url }}" class="img-fluid rounded shadow" style="max-height: 500px; width: auto;">
+        </div>
+        {% endif %}
+
+        <div class="content">
+            {{ fanfic.text|linebreaks }}
+        </div>
+        
+        <div class="bottom-nav">
+            <p style="color: #666; margin-bottom: 20px;">*** Конец ***</p>
+            <a href="/" class="btn-outline-custom">Вернуться в портфолио</a>
+        </div>
+    </div>
+
+</body>
+</html>

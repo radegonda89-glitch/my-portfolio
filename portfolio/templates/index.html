@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ирина | AI Creator & Writer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+        :root {
+            --bg-color: #050505; /* Почти черный, но глубокий */
+            --card-bg: #1a1a1a;
+            --accent-color: #d0aaff;
+            --text-main: #ffffff;
+            --text-secondary: #cccccc;
+            --nav-height: 70px;
+        }
+        
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-top: var(--nav-height);
+            
+            /* --- НОВЫЙ ФОН: ГЛУБИНА И АТМОСФЕРА --- */
+            background-color: var(--bg-color);
+            background-image: 
+                /* 1. Мягкое фиолетовое свечение слева сверху (под именем) */
+                radial-gradient(circle at 20% 0%, rgba(187, 134, 252, 0.15) 0%, transparent 50%),
+                /* 2. Холодное синее свечение справа снизу (для объема) */
+                radial-gradient(circle at 80% 100%, rgba(60, 200, 255, 0.05) 0%, transparent 50%);
+            
+            background-attachment: fixed; /* Фон стоит на месте при прокрутке */
+            background-size: cover;
+        }
+
+        /* --- НАВИГАЦИЯ (МАТОВОЕ СТЕКЛО) --- */
+        .navbar {
+            background-color: rgba(5, 5, 5, 0.7); /* Сильная прозрачность */
+            backdrop-filter: blur(15px); /* Сильное размытие фона под меню */
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05); /* Еле заметная линия */
+        }
+        .navbar-brand { font-weight: bold; letter-spacing: 2px; color: var(--accent-color) !important; }
+        .nav-link {
+            color: var(--text-main) !important;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            margin-left: 15px;
+            transition: color 0.3s;
+        }
+        .nav-link:hover { color: var(--accent-color) !important; }
+        .navbar-toggler { border-color: #333; }
+        .navbar-toggler-icon { filter: invert(1); } 
+
+/* --- КНОПКИ ФИЛЬТРОВ (ИСПРАВЛЕННЫЕ) --- */
+        .filter-btn {
+            /* Возвращаем легкую заливку цветом */
+            background-color: rgba(187, 134, 252, 0.1); 
+            border: 1px solid var(--accent-color);
+            color: #e0e0e0; /* Текст чуть светлее */
+            
+            /* Делаем их более квадратными (было 20px) */
+            border-radius: 8px; 
+            
+            padding: 8px 20px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            font-weight: 500; /* Чуть жирнее текст */
+            transition: all 0.3s;
+        }
+        
+        /* Активная кнопка и наведение */
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--accent-color); /* Полная заливка */
+            color: #000; /* Черный текст для контраста */
+            border-color: var(--accent-color);
+            box-shadow: 0 0 15px rgba(187, 134, 252, 0.4); /* Свечение */
+        }
+
+        /* --- ШАПКА (ТЕПЕРЬ ПРОЗРАЧНАЯ) --- */
+        header {
+            text-align: center;
+            padding: 80px 20px 40px 20px;
+            /* Убрали жесткий фон и границы! */
+            background: transparent; 
+            border: none;
+        }
+        h1 { font-size: 4rem; margin-bottom: 5px; font-weight: 200; letter-spacing: 4px; color: white; }
+        .subtitle { color: var(--accent-color); font-size: 1.1rem; text-transform: uppercase; letter-spacing: 6px; margin-bottom: 25px; font-weight: bold; opacity: 0.8; }
+        .bio { max-width: 600px; margin: 0 auto; color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 40px; }
+        
+ /* --- КНОПКИ КОНТАКТОВ (ИСПРАВЛЕННЫЕ) --- */
+        .contact-btn {
+            /* Более квадратные (было 30px) */
+            border-radius: 8px; 
+            padding: 10px 30px; 
+            margin: 5px;
+            
+            /* Цвет фона и рамки */
+            background-color: rgba(20, 20, 20, 0.8); /* Темный фон */
+            border: 1px solid var(--accent-color);
+            color: var(--text-main);
+            
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            backdrop-filter: blur(5px);
+        }
+        
+        .contact-btn:hover { 
+            background-color: var(--accent-color); 
+            color: #000; 
+            box-shadow: 0 0 20px rgba(187, 134, 252, 0.5); 
+            transform: translateY(-2px); /* Легкий подскок */
+        }
+
+        h2 {
+            /* Убрали полоску сбоку, сделали минималистично */
+            border-left: none;
+            padding-left: 0;
+            display: block; /* Заголовок на всю ширину */
+            text-align: center; /* По центру */
+            margin-top: 80px;
+            margin-bottom: 40px;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 300;
+            font-size: 2rem;
+            scroll-margin-top: calc(var(--nav-height) + 20px); 
+        }
+        /* Декоративная черточка под заголовком */
+        h2::after {
+            content: "";
+            display: block;
+            width: 60px;
+            height: 2px;
+            background: var(--accent-color);
+            margin: 15px auto 0 auto;
+        }
+
+        /* --- КАРТОЧКИ --- */
+ /* --- КАРТОЧКИ (ЭФФЕКТ СТЕКЛА И ПАРЕНИЯ) --- */
+        .card {
+            /* 1. Делаем фон полупрозрачным черным */
+            background-color: rgba(20, 20, 20, 0.6);
+            
+            /* 2. Включаем размытие фона под карточкой (Матовое стекло) */
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px); /* Для Safari */
+            
+            /* 3. Тонкая светящаяся рамка */
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 1px solid rgba(255, 255, 255, 0.15); /* Верх чуть ярче для объема */
+            
+            border-radius: 16px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Пружинистая анимация */
+            height: 100%;
+            cursor: pointer;
+            overflow: hidden;
+            
+            /* Легкая тень в спокойном состоянии */
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Эффект при наведении */
+        .card:hover { 
+            /* Поднимаем выше */
+            transform: translateY(-10px) scale(1.02); 
+            
+            /* Меняем рамку на фиолетовую */
+            border-color: rgba(208, 170, 255, 0.5);
+            
+            /* ГЛАВНОЕ: Красивое фиолетовое свечение снизу */
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.6), /* Глубокая тень */
+                0 0 30px rgba(187, 134, 252, 0.2); /* Неоновый ореол */
+            
+            /* Делаем фон чуть светлее */
+            background-color: rgba(30, 30, 30, 0.8);
+        }
+        .card-img-top { height: 250px; object-fit: cover; }
+        
+        .card-body { 
+            padding: 25px; 
+            display: flex;         
+            flex-direction: column; 
+            height: 100%;          
+        }
+        
+        .card-title { font-size: 1.25rem; color: #fff; font-weight: 600; margin-bottom: 10px; }
+        .card-text { font-size: 0.9rem; color: #999; margin-bottom: 20px; line-height: 1.5; }
+        .text-muted { color: #666 !important; font-size: 0.8rem; display: block; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
+
+       /* --- КНОПКИ ВНУТРИ КАРТОЧЕК (ИСПРАВЛЕННЫЕ) --- */
+        .tag {
+            display: inline-block;
+            
+            /* 1. Делаем заливку цветом (как ты хотела) */
+            background-color: var(--accent-color); 
+            
+            /* 2. Текст черный для контраста */
+            color: #000;
+            
+            /* 3. Форма: квадратные углы (было 20px) */
+            border-radius: 8px; 
+            
+            padding: 8px 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-top: auto; 
+            align-self: flex-start;
+            transition: all 0.3s;
+            border: none; /* Убираем рамку, так как есть фон */
+        }
+        
+        /* Эффект при наведении на карточку */
+        .card:hover .tag {
+            background-color: #fff; /* Кнопка становится белой */
+            color: #000;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.6); /* Свечение */
+        }
+        
+   /* --- СТИЛИ ДЛЯ ЗУМА И МОДАЛЬНОГО ОКНА (ИСПРАВЛЕННЫЕ) --- */
+        .modal-body { 
+            overflow: auto; 
+            text-align: center; /* Картинка остается по центру */
+            padding: 25px;      /* Чуть больше отступа внутри */
+        }
+        
+        /* НОВОЕ: Текст описания выравниваем влево */
+        .modal-body p {
+            text-align: left; 
+            margin-bottom: 15px;
+            padding-left: 10px; /* Небольшой отступ от края для красоты */
+            padding-right: 10px;
+        }
+
+        .zoom-img {
+            cursor: zoom-in;
+            transition: all 0.3s ease;
+            max-height: 75vh;
+            width: auto;
+            max-width: 100%;
+            transform-origin: top center; 
+            margin-bottom: 25px; /* Отступ от картинки до текста */
+        }
+        
+        .zoom-img.zoomed {
+            cursor: zoom-out;
+            max-height: none;
+            max-width: none;
+            width: 200%; 
+            min-width: 1000px; 
+            display: block; 
+            margin: 0 auto 50px auto;
+        }
+        
+        @media (max-width: 768px) {
+            .zoom-img.zoomed { min-width: auto; width: 170%; }
+        }
+        
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            background: #000;
+        }
+        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+        .modal-content { background-color: #1e1e1e; color: #fff; border: 1px solid #444; }
+        .modal-header { border-bottom: 1px solid #333; }
+        .btn-close { filter: invert(1); }
+
+        footer { text-align: center; padding: 60px; color: #444; font-size: 0.8rem; margin-top: 80px; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">ИРИНА</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto text-center">
+                    <li class="nav-item"><a class="nav-link" href="#art">{{ settings.art_section_title }}</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#fic">{{ settings.fic_section_title }}</a></li>
+                    {% if videos %}
+                    <li class="nav-item"><a class="nav-link" href="#video">{{ settings.video_section_title }}</a></li>
+                    {% endif %}
+                    <li class="nav-item"><a class="nav-link" href="#" style="opacity: 0.5;">Наверх ↑</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header>
+        <h1>ИРИНА</h1>
+        <div class="subtitle">AI Creator & Writer</div>
+        <p class="bio">Пишу новеллы, от которых захватывает дух, и создаю визуальные миры.</p>
+        <div>
+            <a href="https://t.me/AirisShadow" target="_blank" class="contact-btn">Telegram</a>
+            <a href="tel:+79826274133" class="contact-btn">📞 +7 (982) 627-41-33</a>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <h2 id="art">{{ settings.art_section_title }}</h2>
+        
+        <div class="filter-buttons mb-4">
+            <button class="btn filter-btn active" onclick="filterGallery('all', this)">Все работы</button>
+            <button class="btn filter-btn" onclick="filterGallery('ai_photo', this)">AI Фотосессии</button>
+            <button class="btn filter-btn" onclick="filterGallery('ai_art', this)">AI Арт</button>
+            <button class="btn filter-btn" onclick="filterGallery('design', this)">Дизайн для бизнеса</button>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-3 g-4 gallery-container">
+            {% for art in arts %}
+            <div class="col gallery-item" data-category="{{ art.category }}">
+                <div class="card" data-bs-toggle="modal" data-bs-target="#artModal{{ art.id }}">
+                    <img src="{{ art.image.url }}" class="card-img-top" alt="{{ art.title }}">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ art.title }}</h5>
+                        <p class="card-text">{{ art.description|truncatewords:10 }}</p>
+<span class="tag">
+                            {% if art.category == 'design' %}
+                                Коммерция
+                            {% elif art.category == 'ai_photo' %}
+                                AI Фото
+                            {% else %}
+                                AI Арт
+                            {% endif %}
+                        </span>
+                    </div>
+                </div>
+
+                <div class="modal fade" id="artModal{{ art.id }}" tabindex="-1" aria-hidden="true">
+                    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">{{ art.title }}</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <img src="{{ art.image.url }}" 
+                                     class="img-fluid mb-3 zoom-img" 
+                                     onclick="this.classList.toggle('zoomed')"
+                                     title="Нажми, чтобы увеличить">
+                                <p class="text-start text-white mt-3"><strong>Описание:</strong></p>
+                                <p class="text-start text-secondary">{{ art.description|linebreaks }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p style="color: #666;">Пока пусто.</p>
+            {% endfor %}
+        </div>
+
+        <h2 id="fic">{{ settings.fic_section_title }}</h2>
+        <div class="row row-cols-1 row-cols-md-2 g-4">
+            {% for fic in fanfics %}
+            <div class="col">
+                <a href="{% url 'fanfic_detail' fic.pk %}" style="text-decoration: none;">
+                    <div class="card mb-3">
+                        <div class="row g-0 h-100">
+                            <div class="col-md-4">
+                                {% if fic.cover %}
+                                <img src="{{ fic.cover.url }}" class="img-fluid rounded-start h-100" style="object-fit: cover;" alt="...">
+                                {% else %}
+                                <div style="height:100%; min-height:250px; background:#333; display:flex; align-items:center; justify-content:center; color:#555;">Нет обложки</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <div>
+                                        <h5 class="card-title">{{ fic.title }}</h5>
+                                        <small class="text-muted">{{ fic.genre }} | {{ fic.get_status_display }}</small>
+                                        <p class="card-text">{{ fic.text|truncatewords:15 }}</p>
+                                    </div>
+                                    <span class="tag">Читать &rarr;</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {% empty %}
+            <p style="color: #666;">Пока пусто.</p>
+            {% endfor %}
+        </div>
+        
+        {% if videos %}
+        <h2 id="video">{{ settings.video_section_title }}</h2>
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            {% for video in videos %}
+            <div class="col">
+                <a href="{{ video.video_url }}" target="_blank" style="text-decoration: none;">
+                    <div class="card h-100">
+                        {% if video.cover %}
+                        <div style="position: relative;">
+                            <img src="{{ video.cover.url }}" class="card-img-top" alt="{{ video.title }}">
+                            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 50px; height: 50px; background: rgba(0,0,0,0.6); border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid white;">
+                                <span style="color: white; font-size: 20px;">▶</span>
+                            </div>
+                        </div>
+                        {% else %}
+                        <div style="height: 200px; background: #333; display: flex; align-items: center; justify-content: center; color: #777;">Нет обложки</div>
+                        {% endif %}
+                        <div class="card-body">
+                            <h5 class="card-title" style="font-size: 1.1rem;">{{ video.title }}</h5>
+                            <span class="tag" style="background: #ff0000; color: white;">YouTube &rarr;</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+    </div>
+
+    <footer>© 2026 Irina Portfolio.</footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Фильтры
+        function filterGallery(category, btn) {
+            let buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            let items = document.querySelectorAll('.gallery-item');
+            items.forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.classList.remove('d-none');
+                } else {
+                    item.classList.add('d-none');
+                }
+            });
+        }
+        
+        // Сброс зума при закрытии
+        const modals = document.querySelectorAll('.modal');
+        modals.forEach(modal => {
+            modal.addEventListener('hidden.bs.modal', () => {
+                const img = modal.querySelector('.zoom-img');
+                if (img) img.classList.remove('zoomed');
+            });
+        });
+    </script>
+</body>
+</html>
